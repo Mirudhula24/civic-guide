@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Landing from "./pages/Landing";
 import Chat from "./pages/Chat";
 import History from "./pages/History";
+import Schemes from "./pages/Schemes";
 import LanguageSelector from "./pages/LanguageSelector";
 import NotFound from "./pages/NotFound";
 import { AppProvider } from "./context/AppContext";
@@ -21,6 +22,7 @@ const AnimatedRoutes = () => {
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Landing />} />
         <Route path="/chat" element={<Chat />} />
+        <Route path="/schemes" element={<Schemes />} />
         <Route path="/history" element={<History />} />
         <Route path="/language" element={<LanguageSelector />} />
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

@@ -1,25 +1,10 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useAppContext } from '../context/AppContext';
+import { useAppContext, type LanguageType } from '../context/AppContext';
 import { AuroraBackground } from '@/components/AuroraBackground';
 import { Card } from '@/components/ui/card';
-
-const languages = [
-    { code: 'en', name: 'English', nativeName: 'English' },
-    { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी' },
-    { code: 'te', name: 'Telugu', nativeName: 'తెలుగు' },
-    { code: 'ta', name: 'Tamil', nativeName: 'தமிழ்' },
-    { code: 'mr', name: 'Marathi', nativeName: 'मराठी' },
-    { code: 'bn', name: 'Bengali', nativeName: 'বাংলা' },
-    { code: 'gu', name: 'Gujarati', nativeName: 'ગુજરાતી' },
-    { code: 'kn', name: 'Kannada', nativeName: 'ಕನ್ನಡ' },
-    { code: 'ml', name: 'Malayalam', nativeName: 'മലയാളം' },
-    { code: 'pa', name: 'Punjabi', nativeName: 'ਪੰਜਾਬੀ' },
-    { code: 'ur', name: 'Urdu', nativeName: 'اردو' },
-    { code: 'or', name: 'Odia', nativeName: 'ଓଡ଼ିଆ' },
-    { code: 'as', name: 'Assamese', nativeName: 'অসমীয়া' },
-] as const;
+import { APP_LANGUAGES } from '@/lib/languages';
 
 const containerVariants = {
     hidden: { opacity: 0 },
@@ -47,7 +32,7 @@ export default function LanguageSelector() {
     const { language, setLanguage } = useAppContext();
     const navigate = useNavigate();
 
-    const handleLanguageSelect = (code: any) => {
+    const handleLanguageSelect = (code: LanguageType) => {
         setLanguage(code);
         navigate(-1);
     };
@@ -76,7 +61,7 @@ export default function LanguageSelector() {
                         className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-12"
                         variants={containerVariants}
                     >
-                        {languages.map((lang) => (
+                        {APP_LANGUAGES.map((lang) => (
                             <motion.div key={lang.code} variants={itemVariants} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                                 <Card
                                     onClick={() => handleLanguageSelect(lang.code)}

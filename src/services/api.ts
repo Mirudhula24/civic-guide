@@ -2,8 +2,8 @@ import axios from 'axios';
 
 const MOCK_MODE = false;
 
-const API_BASE_URL = '/api';
-const LAMBDA_BASE_URL = 'https://1fnk1ml6jf.execute-api.ap-south-1.amazonaws.com'; // Defaulting lambda for the other routes unless specified otherwise
+const API_BASE_URL = 'https://bp74qgqrcl.execute-api.ap-south-1.amazonaws.com/ai';
+const LAMBDA_BASE_URL = 'https://bp74qgqrcl.execute-api.ap-south-1.amazonaws.com';
 
 export interface ChatMessage {
     text: string;
@@ -15,6 +15,33 @@ export interface AskAIResponse {
     response: string;
     // Add other expected fields from backend here
     [key: string]: any;
+}
+
+/** DynamoDB user item returned by GET /register */
+export interface UserProfile {
+    userId: string;
+    phone: string;
+    name: string;
+    language?: string;
+}
+
+/** Body returned by POST /register */
+export interface RegisterResponse {
+    message: string;
+    userId: string;
+}
+
+/** Request body for POST /applications */
+export interface CreateApplicationPayload {
+    userId: string;
+    schemeId: string;
+    schemeName: string;
+}
+
+/** Body returned by POST /applications */
+export interface CreateApplicationResponse {
+    message: string;
+    id: string;
 }
 
 export const ApiService = {
@@ -65,22 +92,52 @@ export const ApiService = {
     },
 
     /**
-     * Register a new user
+     * Look up an existing user by phone (GET /register?phone=...).
+     * Returns null only for Lambda's explicit not-found response:
+     * HTTP 404 with body {"message": "User not found"}.
      */
-    registerUser: async (phone: string, name: string, language: string): Promise<any> => {
-        if (MOCK_MODE) {
-            return new Promise((resolve) => {
-                setTimeout(() => {
-                    resolve({ userId: "USER#mock123", success: true });
-                }, 500);
-            });
-        }
-
+    lookupUserByPhone: async (phone: string): Promise<UserProfile | null> => {
         try {
-            const response = await axios.post(`${LAMBDA_BASE_URL}/register`, {
+            const response = await axios.get<UserProfile>(`${LAMBDA_BASE_URL}/register`, {
+                params: { phone },
+            });
+            return response.data;
+        } catch (error) {
+            if (axios.isAxiosError(error) && error.response?.status === 404) {
+                const raw = error.response.data;
+                let message: unknown;
+                if (typeof raw === 'string') {
+                    try {
+                        message = JSON.parse(raw)?.message;
+                    } catch {
+                        message = undefined;
+                    }
+                } else if (raw && typeof raw === 'object') {
+                    message = (raw as { message?: unknown }).message;
+                }
+
+                if (message === 'User not found') {
+                    return null;
+                }
+
+                throw new Error(
+                    'Unexpected 404 from GET /register; refusing to treat as a missing user.'
+                );
+            }
+            console.error('Error calling GET /register:', error);
+            throw error;
+        }
+    },
+
+    /**
+     * Register a new user (POST /register)
+     */
+    registerUser: async (phone: string, name: string, language: string): Promise<RegisterResponse> => {
+        try {
+            const response = await axios.post<RegisterResponse>(`${LAMBDA_BASE_URL}/register`, {
                 phone,
                 name,
-                language
+                language,
             });
             return response.data;
         } catch (error) {
@@ -92,28 +149,60 @@ export const ApiService = {
     /**
      * Get applications for a user
      */
-    getApplications: async (userId: string): Promise<any> => {
-        if (MOCK_MODE) {
-            return new Promise((resolve) => {
-                setTimeout(() => {
-                    resolve([
-                        { schemeId: "SCHEME_01", schemeName: "PM-KISAN", status: "Approved", date: "2026-02-15" },
-                        { schemeId: "SCHEME_02", schemeName: "Fasal Bima Yojana", status: "Pending", date: "2026-03-01" }
-                    ]);
-                }, 800);
-            });
-        }
-
+    getApplications: async (userId: string): Promise<any[]> => {
         try {
+            const normalizedUserId = userId.startsWith('USER#') ? userId : `USER#${userId}`;
             const response = await axios.get(`${LAMBDA_BASE_URL}/applications`, {
                 params: {
-                    userId: `USER#${userId}`
-                }
+                    userId: normalizedUserId,
+                },
             });
+            if (!Array.isArray(response.data)) {
+                throw new Error(
+                    'Malformed GET /applications response: expected a JSON array of applications.'
+                );
+            }
             return response.data;
         } catch (error) {
             console.error('Error fetching applications:', error);
             throw error;
         }
-    }
+    },
+
+    /**
+     * Create an application-tracking record (POST /applications).
+     * Sends userId exactly as provided — does not add or strip USER#.
+     */
+    createApplication: async (
+        payload: CreateApplicationPayload
+    ): Promise<CreateApplicationResponse> => {
+        try {
+            const response = await axios.post(`${LAMBDA_BASE_URL}/applications`, payload);
+            const data = response.data;
+
+            if (
+                !data ||
+                typeof data !== 'object' ||
+                typeof data.message !== 'string' ||
+                typeof data.id !== 'string'
+            ) {
+                throw new Error(
+                    'Malformed POST /applications response: expected { message: string, id: string }.'
+                );
+            }
+
+            return { message: data.message, id: data.id };
+        } catch (error) {
+            console.error('Error calling POST /applications:', error);
+            if (axios.isAxiosError(error)) {
+                const status = error.response?.status;
+                throw new Error(
+                    status
+                        ? `POST /applications failed with status ${status}.`
+                        : 'POST /applications failed due to a network or unexpected error.'
+                );
+            }
+            throw error;
+        }
+    },
 };
