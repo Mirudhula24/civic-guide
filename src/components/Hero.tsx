@@ -94,10 +94,10 @@ export function Hero() {
             Your voice, to the government
           </motion.p>
 
-          {/* Primary CTAs */}
+          {/* Primary CTAs — no opacity/backdrop-blur on light pills (GPU text paint bugs) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
             className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
           >
@@ -113,38 +113,46 @@ export function Hero() {
             </motion.div>
 
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="w-full sm:w-auto">
-              <Button
-                variant="outline"
-                size="xl"
+              {/* Plain button avoids outline/default variants flipping label to accent-foreground (white-on-white) */}
+              <button
+                type="button"
                 onClick={handleWhatsAppClick}
-                className="w-full sm:w-auto gap-3 bg-white/50 hover:bg-white/80 backdrop-blur-md border-white/20 shadow-lg rounded-full px-8 h-14 text-lg text-background font-medium"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full px-8 h-14 text-lg font-medium shadow-lg border border-white/60 bg-white hover:bg-neutral-100 text-neutral-900"
               >
-                <MessageCircle className="h-5 w-5 text-green-600" />
-                Continue on WhatsApp
-              </Button>
+                <MessageCircle className="h-5 w-5 shrink-0 text-green-600" aria-hidden />
+                <span
+                  className="opacity-100"
+                  style={{ WebkitTextFillColor: "#171717", color: "#171717" }}
+                >
+                  Continue on WhatsApp
+                </span>
+              </button>
             </motion.div>
           </motion.div>
 
-          {/* Language Selector Strip */}
+          {/* Language chips: solid bg + explicit label color; never animate opacity on labels */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
+            initial={{ y: 16 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.5, delay: 0.35, ease: "easeOut" }}
             className="mb-14"
           >
             <p className="text-sm text-foreground/70 mb-4 font-medium uppercase tracking-wider">Available in your language</p>
             <div className="flex flex-wrap justify-center gap-2 md:gap-3">
-              {languages.map((lang, idx) => (
+              {languages.map((lang) => (
                 <motion.button
                   key={lang}
+                  type="button"
                   whileHover={{ scale: 1.05, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.4 + idx * 0.1 }}
-                  className="px-4 py-2 md:px-5 rounded-full bg-white/90 backdrop-blur-lg border border-white/50 text-sm font-semibold shadow-sm hover:shadow-md hover:bg-white transition-all text-background"
+                  whileTap={{ scale: 0.97 }}
+                  className="px-4 py-2 md:px-5 rounded-full bg-white border border-white/80 text-sm font-semibold shadow-sm hover:shadow-md hover:bg-neutral-50 transition-[box-shadow,background-color,transform] duration-200"
                 >
-                  {lang}
+                  <span
+                    className="relative z-10 block text-neutral-900 opacity-100"
+                    style={{ WebkitTextFillColor: "#171717", color: "#171717" }}
+                  >
+                    {lang}
+                  </span>
                 </motion.button>
               ))}
             </div>
