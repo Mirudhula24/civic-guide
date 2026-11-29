@@ -1,7 +1,16 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import type { LanguageCode } from '@/lib/languages';
+import { APP_LANGUAGES, type LanguageCode } from '@/lib/languages';
 
 export type LanguageType = LanguageCode;
+
+const LANGUAGE_CODES = new Set<string>(APP_LANGUAGES.map((lang) => lang.code));
+
+function resolveLanguage(value: string | null): LanguageType {
+    if (value && LANGUAGE_CODES.has(value)) {
+        return value as LanguageType;
+    }
+    return 'en';
+}
 
 interface AppContextType {
     language: LanguageType;
@@ -19,8 +28,7 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider = ({ children }: { children: ReactNode }) => {
     const [language, setLanguageState] = useState<LanguageType>(() => {
-        const savedLang = localStorage.getItem('civicbridge_language');
-        return (savedLang as LanguageType) || 'en';
+        return resolveLanguage(localStorage.getItem('civicbridge_language'));
     });
 
     const [userId, setUserIdState] = useState<string | null>(() => {
@@ -36,8 +44,9 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     });
 
     const setLanguage = (lang: LanguageType) => {
-        setLanguageState(lang);
-        localStorage.setItem('civicbridge_language', lang);
+        const next = resolveLanguage(lang);
+        setLanguageState(next);
+        localStorage.setItem('civicbridge_language', next);
     };
 
     const setUserId = (id: string | null) => {

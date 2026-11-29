@@ -56,7 +56,7 @@ export function ProblemStatement() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.2, margin: "0px 0px -40px 0px" }}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
@@ -75,7 +75,7 @@ export function ProblemStatement() {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.15, margin: "0px 0px -40px 0px" }}
         >
           {problems.map((problem) => (
             <motion.div

@@ -11,18 +11,19 @@ const containerVariants = {
     visible: {
         opacity: 1,
         transition: {
-            staggerChildren: 0.1,
+            staggerChildren: 0.05,
+            delayChildren: 0.05,
         },
     },
 };
 
 const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 16 },
     visible: {
         opacity: 1,
         y: 0,
         transition: {
-            duration: 0.4,
+            duration: 0.35,
             ease: [0.25, 0.46, 0.45, 0.94] as const,
         },
     },
@@ -46,9 +47,9 @@ export default function LanguageSelector() {
                     initial="hidden"
                     animate="visible"
                 >
-                    {/* Header */}
+                    {/* Header — solid text so labels never render as blank transparent blocks */}
                     <motion.div className="text-center space-y-4" variants={itemVariants}>
-                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-white">
+                        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
                             Choose your language
                         </h1>
                         <p className="text-xl text-muted-foreground">
@@ -56,22 +57,36 @@ export default function LanguageSelector() {
                         </p>
                     </motion.div>
 
-                    {/* Language Grid */}
+                    {/* Language Grid — single stagger parent; avoid nested containerVariants opacity traps */}
                     <motion.div
                         className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-12"
                         variants={containerVariants}
                     >
                         {APP_LANGUAGES.map((lang) => (
-                            <motion.div key={lang.code} variants={itemVariants} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                            <motion.div
+                                key={lang.code}
+                                variants={itemVariants}
+                                whileHover={{ scale: 1.03 }}
+                                whileTap={{ scale: 0.97 }}
+                            >
                                 <Card
+                                    role="button"
+                                    tabIndex={0}
+                                    aria-label={`${lang.nativeName} (${lang.name})`}
                                     onClick={() => handleLanguageSelect(lang.code)}
+                                    onKeyDown={(event) => {
+                                        if (event.key === 'Enter' || event.key === ' ') {
+                                            event.preventDefault();
+                                            handleLanguageSelect(lang.code);
+                                        }
+                                    }}
                                     className={`
-                    cursor-pointer overflow-hidden p-6 flex flex-col items-center justify-center gap-3 text-center
+                    cursor-pointer p-6 flex flex-col items-center justify-center gap-3 text-center min-h-[7rem]
                     backdrop-blur-xl bg-card/60 border-white/10 hover:border-primary/50 transition-all duration-300
                     ${language === lang.code ? 'ring-2 ring-orange-500 border-orange-500 bg-orange-500/10 shadow-[0_0_15px_rgba(249,115,22,0.5)]' : ''}
                   `}
                                 >
-                                    <span className="text-2xl font-semibold text-foreground">
+                                    <span className="text-2xl font-semibold text-foreground leading-snug">
                                         {lang.nativeName}
                                     </span>
                                     <span className="text-sm text-muted-foreground font-medium">

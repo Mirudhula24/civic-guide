@@ -48,13 +48,14 @@ export const AuroraBackground = ({
       <div
         ref={containerRef}
         className={cn(
-          "relative flex flex-col min-h-screen bg-transparent text-foreground transition-bg overflow-hidden",
+          // overflow-x only: overflow-hidden breaks Framer whileInView and can clip sections
+          "relative flex flex-col min-h-screen bg-transparent text-foreground transition-bg overflow-x-hidden",
           className
         )}
         {...props}
       >
         {/* Animated Aurora Gradient Layer */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
           {/* Primary aurora wave */}
           <div
             className={cn(
@@ -87,7 +88,6 @@ export const AuroraBackground = ({
               [background-image:var(--aurora-gradient),var(--aurora-accent)]
               [background-size:400%,300%]
               [background-position:50%_50%,50%_50%]
-              filter
               blur-[15px]
               after:content-[""]
               after:absolute
@@ -95,7 +95,6 @@ export const AuroraBackground = ({
               after:[background-image:var(--aurora-gradient),var(--aurora-accent)]
               after:[background-size:300%,250%]
               after:animate-aurora
-              after:[background-attachment:fixed]
               after:mix-blend-soft-light
               `,
               showRadialGradient &&

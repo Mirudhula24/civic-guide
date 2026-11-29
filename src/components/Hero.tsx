@@ -52,8 +52,8 @@ export function Hero() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col relative pt-20 overflow-hidden">
-      <div className="absolute inset-0">
+    <div className="min-h-screen flex flex-col relative pt-20 overflow-x-hidden">
+      <div className="absolute inset-0 pointer-events-none" aria-hidden>
         <FloatingPaths position={1} />
         <FloatingPaths position={-1} />
       </div>
@@ -142,7 +142,7 @@ export function Hero() {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.4 + idx * 0.1 }}
-                  className="px-4 py-2 md:px-5 rounded-full bg-white/40 backdrop-blur-lg border border-white/50 text-sm font-semibold shadow-sm hover:shadow-md hover:bg-white/60 transition-all text-background"
+                  className="px-4 py-2 md:px-5 rounded-full bg-white/90 backdrop-blur-lg border border-white/50 text-sm font-semibold shadow-sm hover:shadow-md hover:bg-white transition-all text-background"
                 >
                   {lang}
                 </motion.button>
