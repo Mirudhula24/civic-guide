@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Search, Inbox } from "lucide-react";
@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { SCHEMES, type Scheme } from "@/data/schemes";
+import type { Scheme } from "@/data/schemes";
 import { useAppContext } from "@/context/AppContext";
 import { ApiService } from "@/services/api";
 
@@ -52,7 +52,7 @@ function matchesSearch(scheme: Scheme, query: string) {
     scheme.schemeName,
     scheme.description,
     scheme.category,
-    ...scheme.keywords,
+    ...(scheme.keywords ?? []),
   ]
     .join(" ")
     .toLowerCase();
@@ -68,6 +68,10 @@ export default function Schemes() {
   const navigate = useNavigate();
   const { userId } = useAppContext();
 
+  const [schemes, setSchemes] = useState<Scheme[]>([]);
+  const [isLoadingSchemes, setIsLoadingSchemes] = useState(true);
+  const [schemesError, setSchemesError] = useState<string | null>(null);
+
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
@@ -81,18 +85,41 @@ export default function Schemes() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [appliedSchemeIds, setAppliedSchemeIds] = useState<Set<string>>(new Set());
 
-  const categories = useMemo(() => {
-    const unique = Array.from(new Set(SCHEMES.map((scheme) => scheme.category))).sort();
-    return unique;
+  const loadSchemes = useCallback(async () => {
+    setIsLoadingSchemes(true);
+    setSchemesError(null);
+    try {
+      const data = await ApiService.getSchemes();
+      setSchemes(data);
+    } catch (error) {
+      console.error("Failed to load schemes:", error);
+      setSchemes([]);
+      setSchemesError(
+        error instanceof Error
+          ? error.message
+          : "Could not load the scheme catalogue. Please try again."
+      );
+    } finally {
+      setIsLoadingSchemes(false);
+    }
   }, []);
 
+  useEffect(() => {
+    void loadSchemes();
+  }, [loadSchemes]);
+
+  const categories = useMemo(() => {
+    const unique = Array.from(new Set(schemes.map((scheme) => scheme.category))).sort();
+    return unique;
+  }, [schemes]);
+
   const filteredSchemes = useMemo(() => {
-    return SCHEMES.filter((scheme) => {
+    return schemes.filter((scheme) => {
       const categoryOk =
         selectedCategory === "all" || scheme.category === selectedCategory;
       return categoryOk && matchesSearch(scheme, searchQuery);
     });
-  }, [searchQuery, selectedCategory]);
+  }, [schemes, searchQuery, selectedCategory]);
 
   const openConfirmation = (scheme: Scheme, forUserId: string) => {
     setSelectedScheme(scheme);
@@ -282,7 +309,56 @@ export default function Schemes() {
             </div>
           </motion.div>
 
-          {filteredSchemes.length === 0 ? (
+          {isLoadingSchemes ? (
+            <div className="flex flex-col items-center justify-center py-16 gap-4">
+              <div className="w-8 h-8 rounded-full border-4 border-primary border-b-transparent animate-spin" />
+              <p className="text-sm text-muted-foreground">Loading schemes…</p>
+            </div>
+          ) : schemesError ? (
+            <div className="text-center py-16 flex flex-col items-center">
+              <div className="w-24 h-24 mb-6 rounded-full bg-destructive/10 flex items-center justify-center">
+                <Inbox className="w-12 h-12 text-destructive" />
+              </div>
+              <p className="text-xl text-foreground mb-2 font-medium">
+                Could not load schemes
+              </p>
+              <p className="text-sm text-muted-foreground mb-6 max-w-md">
+                {schemesError}
+              </p>
+              <Button
+                type="button"
+                className="rounded-full"
+                onClick={() => void loadSchemes()}
+              >
+                Retry
+              </Button>
+            </div>
+          ) : schemes.length === 0 ? (
+            <motion.div
+              className="text-center py-16 flex flex-col items-center"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="w-24 h-24 mb-6 rounded-full bg-primary/10 flex items-center justify-center">
+                <Inbox className="w-12 h-12 text-primary" />
+              </div>
+              <p className="text-xl text-foreground mb-2 font-medium">
+                No schemes available yet
+              </p>
+              <p className="text-sm text-muted-foreground mb-6 max-w-md">
+                The scheme catalogue is being prepared. You can still use Chat for
+                scheme guidance, and your Assistance History remains available.
+              </p>
+              <Button
+                type="button"
+                className="rounded-full"
+                onClick={() => navigate("/chat")}
+              >
+                Ask Civic Bridge
+              </Button>
+            </motion.div>
+          ) : filteredSchemes.length === 0 ? (
             <motion.div
               className="text-center py-16 flex flex-col items-center"
               initial={{ opacity: 0 }}

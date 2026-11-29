@@ -1,4 +1,5 @@
 import axios from 'axios';
+import type { Scheme } from '@/data/schemes';
 
 const MOCK_MODE = false;
 
@@ -142,6 +143,32 @@ export const ApiService = {
             return response.data;
         } catch (error) {
             console.error('Error calling /register:', error);
+            throw error;
+        }
+    },
+
+    /**
+     * Fetch the live scheme catalogue (GET /schemes).
+     */
+    getSchemes: async (): Promise<Scheme[]> => {
+        try {
+            const response = await axios.get(`${LAMBDA_BASE_URL}/schemes`);
+            if (!Array.isArray(response.data)) {
+                throw new Error(
+                    'Malformed GET /schemes response: expected a JSON array of schemes.'
+                );
+            }
+            return response.data as Scheme[];
+        } catch (error) {
+            console.error('Error fetching schemes:', error);
+            if (axios.isAxiosError(error)) {
+                const status = error.response?.status;
+                throw new Error(
+                    status
+                        ? `GET /schemes failed with status ${status}.`
+                        : 'GET /schemes failed due to a network or unexpected error.'
+                );
+            }
             throw error;
         }
     },

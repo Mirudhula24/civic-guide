@@ -10,6 +10,7 @@ const {
   BedrockAgentRuntimeClient,
   RetrieveCommand
 } = require("@aws-sdk/client-bedrock-agent-runtime");
+const { S3Client, GetObjectCommand } = require("@aws-sdk/client-s3");
 
 
 
@@ -30,8 +31,14 @@ const kbClient = new BedrockAgentRuntimeClient({
   region: "ap-south-1"
 });
 
+const s3Client = new S3Client({
+  region: "ap-south-1",
+});
+
 const KNOWLEDGE_BASE_ID = "3ODTJALWUL";
 const GEMINI_MODEL = "gemini-3.5-flash-lite";
+const SCHEMES_BUCKET = "civic-bridge-schemes-122992137354-ap-south-1-an";
+const SCHEMES_OBJECT_KEY = "schemes.json";
 
 const ISO6393_TO_6391 = {
   eng: "en",
@@ -106,6 +113,41 @@ Focus on explaining government schemes clearly for Indian citizens.`;
 Respond clearly and helpfully while staying grounded in the reference documents.`;
 }
 
+async function fetchSchemesCatalogue() {
+  const response = await s3Client.send(
+    new GetObjectCommand({
+      Bucket: SCHEMES_BUCKET,
+      Key: SCHEMES_OBJECT_KEY,
+    })
+  );
+
+  if (!response.Body) {
+    throw Object.assign(new Error("S3 object body was empty"), {
+      code: "EmptyObjectBody",
+    });
+  }
+
+  const raw = await response.Body.transformToString();
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (parseError) {
+    throw Object.assign(
+      new Error("schemes.json is not valid JSON"),
+      { code: "InvalidSchemesJson", cause: parseError }
+    );
+  }
+
+  if (!Array.isArray(parsed)) {
+    throw Object.assign(
+      new Error("schemes.json must contain a JSON array"),
+      { code: "InvalidSchemesShape" }
+    );
+  }
+
+  return parsed;
+}
+
 async function retrieveDocumentChunks(prompt) {
   const retrieveResponse = await kbClient.send(
     new RetrieveCommand({
@@ -164,6 +206,60 @@ ${contextBlock}`;
 
   return reply;
 }
+
+app.get("/schemes", async (req, res) => {
+  try {
+    const catalogue = await fetchSchemesCatalogue();
+    res.json(catalogue);
+  } catch (error) {
+    console.error("GET /schemes failed:", error);
+
+    const code = error.name || error.code || "";
+    const message = typeof error.message === "string" ? error.message : "Failed to load schemes";
+
+    if (
+      code === "NoSuchKey" ||
+      code === "NotFound" ||
+      code === "NoSuchBucket" ||
+      error.$metadata?.httpStatusCode === 404
+    ) {
+      return res.status(404).json({
+        error: "Scheme catalogue not found in S3",
+        details: `s3://${SCHEMES_BUCKET}/${SCHEMES_OBJECT_KEY}`,
+      });
+    }
+
+    if (
+      code === "AccessDenied" ||
+      code === "AccessDeniedException" ||
+      code === "CredentialsProviderError" ||
+      code === "UnrecognizedClientException" ||
+      code === "InvalidAccessKeyId" ||
+      code === "SignatureDoesNotMatch"
+    ) {
+      return res.status(503).json({
+        error: "Unable to read scheme catalogue due to AWS credentials or permissions",
+        details: message,
+      });
+    }
+
+    if (
+      code === "InvalidSchemesJson" ||
+      code === "InvalidSchemesShape" ||
+      code === "EmptyObjectBody"
+    ) {
+      return res.status(502).json({
+        error: "Scheme catalogue in S3 is invalid",
+        details: message,
+      });
+    }
+
+    res.status(500).json({
+      error: "Failed to load schemes from S3",
+      details: message,
+    });
+  }
+});
 
 app.post("/detect-language", async (req, res) => {
   try {
