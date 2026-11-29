@@ -9,16 +9,12 @@ import { AuroraBackground } from "@/components/AuroraBackground";
 export default function Landing() {
   return (
     <AuroraBackground>
-      {/* Navigation */}
       <Navbar />
-
-      {/* Content */}
       <Hero />
       <ProblemStatement />
       <SolutionSection />
 
-      {/* Footer */}
-      <footer className="py-12 px-6 border-t border-border/50 bg-white/20 backdrop-blur-sm">
+      <footer className="py-12 px-6 border-t border-border/50 bg-card/40">
         <div className="max-w-6xl mx-auto text-center">
           <p className="text-sm text-foreground/80 font-medium">
             Civic Bridge — The Civic Bridge • Built for public systems, civic access, and inclusion.
