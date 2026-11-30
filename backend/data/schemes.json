@@ -1,1 +1,377 @@
-[]
+[
+  {
+    "schemeId": "KCC",
+    "schemeName": "Kisan Credit Card Scheme",
+    "category": "Agriculture",
+    "description": "The Kisan Credit Card scheme provides farmers with timely credit for agricultural activities and related expenses.",
+    "eligibility": "Age 18+; all farmers; occupation in agriculture. Beneficiaries include farmers, fishermen, and animal husbandry farmers. No income limit stated in the source document.",
+    "benefits": "Easy access to credit for farming needs such as seeds, fertilizers, and equipment.",
+    "keywords": [
+      "KCC",
+      "kisan credit card",
+      "agriculture",
+      "farmers",
+      "credit",
+      "loan",
+      "seeds",
+      "fertilizers",
+      "equipment",
+      "fishermen"
+    ]
+  },
+  {
+    "schemeId": "PM-KISAN",
+    "schemeName": "PM Kisan Samman Nidhi",
+    "category": "Agriculture",
+    "description": "PM Kisan Samman Nidhi is a central government scheme that provides financial support to small and marginal farmers across India.",
+    "eligibility": "Age 18+; Indian citizens; farmers with cultivable land; all categories. No fixed income limit. Beneficiaries are small and marginal farmers.",
+    "benefits": "Eligible farmers receive ₹6000 per year in three equal installments directly transferred to their bank accounts.",
+    "keywords": [
+      "PM-KISAN",
+      "PM Kisan",
+      "Samman Nidhi",
+      "agriculture",
+      "farmers",
+      "income support",
+      "DBT",
+      "cultivable land"
+    ]
+  },
+  {
+    "schemeId": "PMFBY",
+    "schemeName": "Pradhan Mantri Fasal Bima Yojana",
+    "category": "Agriculture",
+    "description": "Pradhan Mantri Fasal Bima Yojana provides crop insurance to farmers against crop loss due to natural disasters, pests, or diseases.",
+    "eligibility": "Age 18+; all farmers; occupation in agriculture; must cultivate notified crops. No income limit stated in the source document.",
+    "benefits": "Financial protection against crop failure with subsidized insurance premiums.",
+    "keywords": [
+      "PMFBY",
+      "fasal bima",
+      "crop insurance",
+      "agriculture",
+      "farmers",
+      "natural disaster",
+      "pests",
+      "diseases"
+    ]
+  },
+  {
+    "schemeId": "SOIL-HEALTH-CARD",
+    "schemeName": "Soil Health Card Scheme",
+    "category": "Agriculture",
+    "description": "The Soil Health Card scheme provides farmers with information about the nutrient status of their soil to improve productivity.",
+    "eligibility": "Age 18+; farmers; occupation in agriculture. No income limit stated in the source document. Beneficiaries are farmers across India.",
+    "benefits": "Free soil testing and recommendations for fertilizer use.",
+    "keywords": [
+      "soil health card",
+      "agriculture",
+      "farmers",
+      "soil testing",
+      "nutrients",
+      "fertilizer",
+      "productivity"
+    ]
+  },
+  {
+    "schemeId": "BBBP",
+    "schemeName": "Beti Bachao Beti Padhao",
+    "category": "Education",
+    "description": "Beti Bachao Beti Padhao aims to improve the child sex ratio and promote education and empowerment of girls.",
+    "eligibility": "Girl children; all citizens; any occupation. No income limit stated in the source document. Beneficiaries are girl children and families across India.",
+    "benefits": "Awareness campaigns, education support, and welfare programs for girl children.",
+    "keywords": [
+      "BBBP",
+      "Beti Bachao Beti Padhao",
+      "girl child",
+      "education",
+      "women empowerment",
+      "child sex ratio",
+      "welfare"
+    ]
+  },
+  {
+    "schemeId": "NSP",
+    "schemeName": "National Scholarship Portal Schemes",
+    "category": "Education",
+    "description": "The National Scholarship Portal provides a single platform for students to apply for various government scholarships.",
+    "eligibility": "Students; categories such as SC/ST/OBC/Minority/EWS as applicable to individual scholarships on the portal. Income limit depends on scholarship type. This entry describes the portal as an umbrella resource, not a single scholarship.",
+    "benefits": "Financial support for school and higher education through scholarships available on the portal.",
+    "keywords": [
+      "NSP",
+      "National Scholarship Portal",
+      "scholarship",
+      "education",
+      "students",
+      "SC",
+      "ST",
+      "OBC",
+      "minority",
+      "EWS",
+      "portal"
+    ]
+  },
+  {
+    "schemeId": "PM-USP-CSSS",
+    "schemeName": "PM-USP Central Sector Scheme of Scholarship for College and University Students",
+    "category": "Education",
+    "description": "A merit-cum-means scholarship by the Department of Higher Education, Ministry of Education, Government of India. It provides financial assistance to meritorious students from low-income families pursuing higher education.",
+    "eligibility": "Students above the 80th percentile in Class XII in their respective board and stream; pursuing a regular undergraduate course; annual family income up to Rs. 4.5 lakh; not receiving another scholarship or fee reimbursement. Diploma and distance education students are not eligible. Additional selection and renewal conditions apply.",
+    "benefits": "Rs. 12,000 per year for the first three years of undergraduate study. B.Tech/BE students receive Rs. 20,000 in the fourth year. Postgraduate scholarship rates are Rs. 20,000 per year, subject to scheme conditions.",
+    "keywords": [
+      "scholarship",
+      "education",
+      "college",
+      "university",
+      "undergraduate",
+      "BTech",
+      "engineering",
+      "merit",
+      "financial assistance",
+      "PM-USP",
+      "CSSS"
+    ]
+  },
+  {
+    "schemeId": "PMKVY",
+    "schemeName": "Pradhan Mantri Kaushal Vikas Yojana",
+    "category": "Education",
+    "description": "PMKVY provides skill training to youth to enhance employability and encourage entrepreneurship.",
+    "eligibility": "Age 18+; all categories; students or unemployed youth. No income limit stated in the source document. Beneficiaries are unemployed youth and school/college dropouts.",
+    "benefits": "Free skill training and certification in various industries.",
+    "keywords": [
+      "PMKVY",
+      "kaushal vikas",
+      "skill development",
+      "training",
+      "certification",
+      "youth",
+      "employability",
+      "entrepreneurship"
+    ]
+  },
+  {
+    "schemeId": "PMMY",
+    "schemeName": "Pradhan Mantri Mudra Yojana",
+    "category": "Employment",
+    "description": "Pradhan Mantri Mudra Yojana provides financial support to small businesses and entrepreneurs through loans provided by banks and financial institutions.",
+    "eligibility": "Age 18+; all categories; entrepreneurs and small business owners. Income limit not fixed in the source document. Beneficiaries are small business owners, startups, and micro enterprises.",
+    "benefits": "Loans up to ₹10 lakh under three categories: Shishu, Kishor, and Tarun loans.",
+    "keywords": [
+      "PMMY",
+      "Mudra",
+      "loan",
+      "micro enterprise",
+      "small business",
+      "entrepreneur",
+      "Shishu",
+      "Kishor",
+      "Tarun",
+      "finance"
+    ]
+  },
+  {
+    "schemeId": "STAND-UP-INDIA",
+    "schemeName": "Stand Up India Scheme",
+    "category": "Employment",
+    "description": "Stand Up India promotes entrepreneurship among women and SC/ST communities by providing bank loans.",
+    "eligibility": "Age 18+; SC/ST and women; entrepreneurs. Income limit not specified in the source document.",
+    "benefits": "Bank loans ranging from ₹10 lakh to ₹1 crore.",
+    "keywords": [
+      "Stand Up India",
+      "entrepreneurship",
+      "women",
+      "SC",
+      "ST",
+      "bank loan",
+      "business"
+    ]
+  },
+  {
+    "schemeId": "STARTUP-INDIA",
+    "schemeName": "Start Up India",
+    "category": "Employment",
+    "description": "Start Up India promotes innovation and entrepreneurship by providing support to startups through funding, mentorship, and regulatory benefits.",
+    "eligibility": "Age 18+; all citizens; entrepreneurs. No income limit stated in the source document. Beneficiaries are entrepreneurs and startup founders.",
+    "benefits": "Tax benefits, funding support, and startup incubation programs.",
+    "keywords": [
+      "Startup India",
+      "start up",
+      "entrepreneurship",
+      "innovation",
+      "funding",
+      "mentorship",
+      "incubation",
+      "tax benefits"
+    ]
+  },
+  {
+    "schemeId": "APY",
+    "schemeName": "Atal Pension Yojana",
+    "category": "Financial Inclusion",
+    "description": "Atal Pension Yojana encourages workers in the unorganized sector to save for retirement through a guaranteed pension.",
+    "eligibility": "Age 18–40; all categories; unorganized sector workers. Income limit not specified in the source document.",
+    "benefits": "Guaranteed monthly pension ranging from ₹1000 to ₹5000 after the age of 60.",
+    "keywords": [
+      "APY",
+      "Atal Pension",
+      "pension",
+      "retirement",
+      "unorganized sector",
+      "NPS"
+    ]
+  },
+  {
+    "schemeId": "PMJDY",
+    "schemeName": "Pradhan Mantri Jan Dhan Yojana",
+    "category": "Financial Inclusion",
+    "description": "PM Jan Dhan Yojana aims to provide universal access to banking facilities including savings accounts, credit, insurance, and pension.",
+    "eligibility": "Age 10+; all citizens; any occupation. No income limit stated in the source document. Beneficiaries are individuals without access to formal banking services.",
+    "benefits": "Zero balance bank accounts, debit card, insurance coverage, and overdraft facilities.",
+    "keywords": [
+      "PMJDY",
+      "Jan Dhan",
+      "banking",
+      "financial inclusion",
+      "savings account",
+      "debit card",
+      "overdraft",
+      "insurance"
+    ]
+  },
+  {
+    "schemeId": "PMJJBY",
+    "schemeName": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+    "category": "Financial Inclusion",
+    "description": "This scheme provides life insurance coverage at a low annual premium to help families financially in case of the policyholder's death.",
+    "eligibility": "Age 18–50; all citizens; any occupation. No income limit stated in the source document. Beneficiaries are individuals with bank accounts.",
+    "benefits": "Life insurance coverage of ₹2 lakh.",
+    "keywords": [
+      "PMJJBY",
+      "Jeevan Jyoti",
+      "life insurance",
+      "bima",
+      "bank account",
+      "premium"
+    ]
+  },
+  {
+    "schemeId": "PMSBY",
+    "schemeName": "Pradhan Mantri Suraksha Bima Yojana",
+    "category": "Financial Inclusion",
+    "description": "Pradhan Mantri Suraksha Bima Yojana provides accidental death and disability insurance at a very low premium.",
+    "eligibility": "Age 18–70; all citizens; any occupation. No income limit stated in the source document. Beneficiaries are bank account holders across India.",
+    "benefits": "Accident insurance coverage up to ₹2 lakh.",
+    "keywords": [
+      "PMSBY",
+      "Suraksha Bima",
+      "accident insurance",
+      "disability",
+      "bima",
+      "bank account"
+    ]
+  },
+  {
+    "schemeId": "AB-PMJAY",
+    "schemeName": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana",
+    "category": "Health",
+    "description": "Ayushman Bharat PMJAY is a national health insurance scheme that provides financial protection for secondary and tertiary healthcare to economically vulnerable families in India.",
+    "eligibility": "No specific age limit; income based on SECC data; economically weaker households; rural and urban poor families. Beneficiaries are low-income families identified in the Socio-Economic Caste Census (SECC).",
+    "benefits": "Provides health insurance coverage of up to ₹5 lakh per family per year for hospitalization expenses.",
+    "keywords": [
+      "AB-PMJAY",
+      "Ayushman Bharat",
+      "PMJAY",
+      "health insurance",
+      "hospitalization",
+      "SECC",
+      "healthcare"
+    ]
+  },
+  {
+    "schemeId": "MISSION-INDRADHANUSH",
+    "schemeName": "Mission Indradhanush",
+    "category": "Health",
+    "description": "Mission Indradhanush is a vaccination program aimed at improving immunization coverage for children and pregnant women across India.",
+    "eligibility": "Children below 2 years and pregnant women; all citizens; must follow national immunization schedule. No income limit stated in the source document.",
+    "benefits": "Provides free vaccines protecting children from diseases such as diphtheria, polio, measles, tuberculosis, and hepatitis B.",
+    "keywords": [
+      "Mission Indradhanush",
+      "vaccination",
+      "immunization",
+      "children",
+      "pregnant women",
+      "polio",
+      "measles",
+      "health"
+    ]
+  },
+  {
+    "schemeId": "PM-JAN-AUSHADHI",
+    "schemeName": "Pradhan Mantri Jan Aushadhi Yojana",
+    "category": "Health",
+    "description": "Pradhan Mantri Jan Aushadhi Yojana aims to provide quality generic medicines at affordable prices through dedicated outlets known as Jan Aushadhi Kendras across India.",
+    "eligibility": "No specific age requirement; all citizens; any occupation; no income limit stated. Medicines must be purchased from Jan Aushadhi Kendras. Beneficiaries include all citizens, especially economically weaker sections who need affordable medicines.",
+    "benefits": "Provides high-quality generic medicines at prices much lower than branded medicines, reducing healthcare expenses.",
+    "keywords": [
+      "Jan Aushadhi",
+      "PM Jan Aushadhi",
+      "generic medicines",
+      "pharmacy",
+      "affordable medicines",
+      "health",
+      "Kendra"
+    ]
+  },
+  {
+    "schemeId": "JJM",
+    "schemeName": "Jal Jeevan Mission",
+    "category": "Housing & Basic Needs",
+    "description": "Jal Jeevan Mission aims to provide safe and adequate drinking water to every rural household through functional tap connections.",
+    "eligibility": "Age not applicable; rural households; any occupation; no income limit stated in the source document.",
+    "benefits": "Access to safe drinking water through household tap connections.",
+    "keywords": [
+      "JJM",
+      "Jal Jeevan Mission",
+      "drinking water",
+      "rural",
+      "tap connection",
+      "water",
+      "basic services"
+    ]
+  },
+  {
+    "schemeId": "PMAY",
+    "schemeName": "Pradhan Mantri Awas Yojana",
+    "category": "Housing & Basic Needs",
+    "description": "Pradhan Mantri Awas Yojana aims to provide affordable housing for urban and rural poor families.",
+    "eligibility": "Age 18+; economically weaker sections; any occupation; income limit based on income categories. Beneficiaries are low and middle income families who do not own a permanent house.",
+    "benefits": "Interest subsidy on housing loans and financial assistance for building houses.",
+    "keywords": [
+      "PMAY",
+      "Awas Yojana",
+      "housing",
+      "affordable housing",
+      "home loan",
+      "interest subsidy",
+      "EWS"
+    ]
+  },
+  {
+    "schemeId": "PMUY",
+    "schemeName": "Pradhan Mantri Ujjwala Yojana",
+    "category": "Housing & Basic Needs",
+    "description": "This scheme provides free LPG connections to women from economically weaker households to promote clean cooking fuel.",
+    "eligibility": "Age 18+; BPL households; economically weaker families; any occupation. Beneficiaries are women from Below Poverty Line (BPL) households.",
+    "benefits": "Free LPG connection and financial assistance for the first refill.",
+    "keywords": [
+      "PMUY",
+      "Ujjwala",
+      "LPG",
+      "cooking fuel",
+      "BPL",
+      "women",
+      "clean fuel",
+      "social welfare"
+    ]
+  }
+]
