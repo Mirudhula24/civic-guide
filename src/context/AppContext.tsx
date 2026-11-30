@@ -1,6 +1,16 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, ReactNode } from 'react';
+import { APP_LANGUAGES, type LanguageCode } from '@/lib/languages';
 
-type LanguageType = 'en' | 'hi' | 'te' | 'ta' | 'mr' | 'bn' | 'gu' | 'kn' | 'ml' | 'pa' | 'ur' | 'or' | 'as';
+export type LanguageType = LanguageCode;
+
+const LANGUAGE_CODES = new Set<string>(APP_LANGUAGES.map((lang) => lang.code));
+
+function resolveLanguage(value: string | null): LanguageType {
+    if (value && LANGUAGE_CODES.has(value)) {
+        return value as LanguageType;
+    }
+    return 'en';
+}
 
 interface AppContextType {
     language: LanguageType;
@@ -9,15 +19,16 @@ interface AppContextType {
     setUserId: (id: string | null) => void;
     userName: string | null;
     setUserName: (name: string | null) => void;
+    phone: string | null;
+    setPhone: (phone: string | null) => void;
+    clearIdentity: () => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider = ({ children }: { children: ReactNode }) => {
-    // Initialize from localStorage or default to 'en'
     const [language, setLanguageState] = useState<LanguageType>(() => {
-        const savedLang = localStorage.getItem('civicbridge_language');
-        return (savedLang as LanguageType) || 'en';
+        return resolveLanguage(localStorage.getItem('civicbridge_language'));
     });
 
     const [userId, setUserIdState] = useState<string | null>(() => {
@@ -28,10 +39,14 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         return localStorage.getItem('civicbridge_userName');
     });
 
-    // Update localStorage when state changes
+    const [phone, setPhoneState] = useState<string | null>(() => {
+        return localStorage.getItem('civicbridge_phone');
+    });
+
     const setLanguage = (lang: LanguageType) => {
-        setLanguageState(lang);
-        localStorage.setItem('civicbridge_language', lang);
+        const next = resolveLanguage(lang);
+        setLanguageState(next);
+        localStorage.setItem('civicbridge_language', next);
     };
 
     const setUserId = (id: string | null) => {
@@ -52,8 +67,35 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         }
     };
 
+    const setPhone = (value: string | null) => {
+        setPhoneState(value);
+        if (value) {
+            localStorage.setItem('civicbridge_phone', value);
+        } else {
+            localStorage.removeItem('civicbridge_phone');
+        }
+    };
+
+    const clearIdentity = () => {
+        setUserId(null);
+        setUserName(null);
+        setPhone(null);
+    };
+
     return (
-        <AppContext.Provider value={{ language, setLanguage, userId, setUserId, userName, setUserName }}>
+        <AppContext.Provider
+            value={{
+                language,
+                setLanguage,
+                userId,
+                setUserId,
+                userName,
+                setUserName,
+                phone,
+                setPhone,
+                clearIdentity,
+            }}
+        >
             {children}
         </AppContext.Provider>
     );
